@@ -97,7 +97,7 @@ class App:
         self.barraMenu()
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
-        Label(self.frame1,text="...ingresar el ID del Coche a eliminar").grid(row=0,column=0,columnspan=2,pady=10)
+        Label(self.frame1,text="... ingresar el ID del Coche a eliminar ...").grid(row=0,column=0,columnspan=2,pady=10)
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
             
@@ -116,7 +116,7 @@ class App:
     def modificar_view(self):
             self.borrarPantalla()
             self.barraMenu()
-            Label(self.ventana,text="...Ingresar el ID del Coche a modificar").pack(pady=10)
+            Label(self.ventana,text="... Ingresar el ID del Coche a modificar ...").pack(pady=10)
             
             self.frame1=Frame(self.ventana)
             self.frame1.pack(pady=10)
