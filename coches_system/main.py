@@ -41,9 +41,9 @@ class App:
         self.borrarPantalla()
         self.barraMenu()
         tipo="Coches"
-        Label(self.ventana,text=f"\n...::: menu de {tipo} :::... \n")
+        Label(self.ventana,text=f"\n...::: Menu de {tipo} :::... \n")
         Button(self.ventana,text="1.- Agregar",command=self.insertar_view).pack(pady=5)
-        Button(self.ventana,text="2.- Borra",command=self.eliminar_view).pack(pady=5)
+        Button(self.ventana,text="2.- Borrar",command=self.eliminar_view).pack(pady=5)
         Button(self.ventana,text="3.- Modificar",command=self.modificar_view).pack(pady=5)
         Button(self.ventana,text="4.- Mostrar",command=self.consultar_view).pack(pady=5)
         Button(self.ventana,text="5.- Salir",command=self.main).pack(pady=5)
