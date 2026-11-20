@@ -58,7 +58,7 @@ class App:
     def insertar_view(self):
         self.borrarPantalla()
         self.barraMenu()
-        Label(self.ventana,text="...Ingresar los datos de Coche").pack(pady=10)
+        Label(self.ventana,text="... Ingresar los datos de Coche ...").pack(pady=10)
         
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
