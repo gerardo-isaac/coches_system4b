@@ -3,7 +3,7 @@ from tkinter import *
 from tkinter import messagebox, StringVar
 
 class App:
-    def __init__(self,ventana):
+    def _init_(self,ventana):
         self.ventana=ventana
         self.ventana.title("Gestion de coches")
         self.ventana.geometry("800x600")
@@ -18,7 +18,8 @@ class App:
         #Menu de Opciones
         menuBar = Menu(self.ventana)
         self.ventana.config(menu=menuBar)
-
+        
+        
         menuPrincipal = Menu(menuBar, tearoff=False)
         menuBar.add_cascade(label="Principal" , menu=menuPrincipal)
         menuPrincipal.add_command(label="Menu Principal",command=self.main)
@@ -41,24 +42,28 @@ class App:
         self.borrarPantalla()
         self.barraMenu()
         tipo="Coches"
-        Label(self.ventana,text=f"\n...::: Menu de {tipo} :::... \n")
-        Button(self.ventana,text="1.- Agregar",command=self.insertar_view).pack(pady=5)
-        Button(self.ventana,text="2.- Borrar",command=self.eliminar_view).pack(pady=5)
-        Button(self.ventana,text="3.- Modificar",command=self.modificar_view).pack(pady=5)
-        Button(self.ventana,text="4.- Mostrar",command=self.consultar_view).pack(pady=5)
-        Button(self.ventana,text="5.- Salir",command=self.main).pack(pady=5)
+        Label(self.ventana,text=f"\n...::: menu de {tipo} :::... \n").pack(pady=10)
+        self.frame1=Frame(self.ventana)
+        self.frame1.pack(pady=10)
+        Button(self.frame1,text="Agregar",width=10,height=3,command=self.insertar_view).grid(row=0,column=0,pady=5,padx=5,sticky="e")
+        Button(self.frame1,text="Borrar",width=10,height=3,command=self.eliminar_view).grid(row=0,column=1,pady=5,padx=5,sticky="e")
+        Button(self.frame1,text="Modificar",width=10,height=3,command=self.modificar_view).grid(row=1,column=0,pady=5,padx=5,sticky="e")
+        Button(self.frame1,text="Mostrar",width=10,height=3,command=self.consultar_view).grid(row=1,column=1,pady=5,padx=5,sticky="e")
+        Button(self.frame1,text="Salir",width=10,height=3,command=self.main).grid(row=2,column=0,columnspan=2,pady=5,padx=5)
         
     def main (self):
         self.borrarPantalla()
         self.barraMenu()
         Label(self.ventana,text="\n...::: M E N U   P R I N C I P A L :::...").pack(pady=10)
-        Button(self.ventana,text="1.- Coches",command=self.menu_acciones).pack(pady=5)
-        Button(self.ventana,text="2.- Salir",command=self.ventana.quit).pack(pady=5)
+        self.frame1=Frame(self.ventana)
+        self.frame1.pack(pady=10)
+        Button(self.frame1,text=" Coches",width=10,height=3,command=self.menu_acciones).grid(row=0,column=0,pady=5,padx=5,sticky="e")
+        Button(self.frame1,text=" Salir",width=10,height=3,command=self.ventana.quit).grid(row=1,column=0,pady=5,padx=5,sticky="w")
 
     def insertar_view(self):
         self.borrarPantalla()
         self.barraMenu()
-        Label(self.ventana,text="... Ingresar los datos de Coche ...").pack(pady=10)
+        Label(self.ventana,text="...Ingresar los datos de Coche").pack(pady=10)
         
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
@@ -97,7 +102,7 @@ class App:
         self.barraMenu()
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
-        Label(self.frame1,text="... ingresar el ID del Coche a eliminar ...").grid(row=0,column=0,columnspan=2,pady=10)
+        Label(self.frame1,text="...Ingresar el ID del Coche a eliminar").grid(row=0,column=0,columnspan=2,pady=10)
         self.frame1=Frame(self.ventana)
         self.frame1.pack(pady=10)
             
@@ -116,15 +121,11 @@ class App:
     def modificar_view(self):
             self.borrarPantalla()
             self.barraMenu()
-            Label(self.ventana,text="... Ingresar el ID del Coche a modificar ...").pack(pady=10)
+            Label(self.ventana,text="...Ingresar el ID del Coche a modificar").pack(pady=10)
             
             self.frame1=Frame(self.ventana)
             self.frame1.pack(pady=10)
-            
-            self.frame2=Frame(self.ventana)
-            self.frame2.pack(pady=10)
-                    
-                    
+                 
                     
             Label(self.frame1,text="ID").grid(row=0,column=0,pady=5,padx=5,sticky="e")
             self.id=Entry(self.frame1)
@@ -132,7 +133,7 @@ class App:
             self.id.grid(row=0,column=1,pady=5,padx=5,sticky="w")
             
             self.btn_buscar=Button(self.frame1,text="Buscar",command=lambda:self.buscar_controller("modificar"))
-            self.btn_buscar.grid(row=1,column=0,pady=10,padx=5,sticky="e")
+            self.btn_buscar.grid(row=1,column=0,pady=10,columnspan=2,padx=5)
             
             # Variables asociadas a los campos
             self.var_marca=StringVar()
@@ -141,6 +142,9 @@ class App:
             self.var_velocidad=StringVar()
             self.var_potencia=StringVar()
             self.var_asientos=StringVar()
+            
+            self.frame2=Frame(self.ventana)
+            self.frame2.pack(pady=10)
 
             Label(self.frame2,text="Nueva Marca").grid(row=0,column=0,pady=5,padx=5,sticky="e")
             self._marca=Entry(self.frame2,textvariable=self.var_marca)
@@ -167,9 +171,9 @@ class App:
             self._asientos.grid(row=5,column=1,pady=5,padx=5,sticky="w")
                     
             self.btn_modificar=Button(self.ventana,text="Guardar",state="disabled",command=lambda:(self.modificar_controller(),self.modificar_view()))
-            self.btn_modificar.grid(row=6,column=0,pady=10,padx=5,sticky="e")
+            self.btn_modificar.pack(pady=10)
             
-            Button(self.ventana,text="Regresar",command=self.menu_acciones).grid(row=6,column=1,pady=10,padx=5,sticky="e")
+            Button(self.ventana,text="Regresar",command=self.menu_acciones).pack(pady=10)
         
     def consultar_view(self):
         self.borrarPantalla()
@@ -264,10 +268,7 @@ class App:
             messagebox.showerror(title="...¡ verifique por favor !...",message=f"...¡El registro no fue encontrado, no es posible {tipo_accion}!...")
             self.cambiar_estado_btn(False,tipo_accion)
 
-if __name__=="__main__":
+if _name=="main_":
     ventana=Tk()
     app=App(ventana)
     ventana.mainloop()
-    
-    
-
